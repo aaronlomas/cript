@@ -155,3 +155,12 @@ export async function decryptSecret(ciphertext: string): Promise<string> {
 export async function getOsUsername(): Promise<string> {
   return invoke<string>("get_os_username");
 }
+
+export interface AppInfo {
+  app_version: string;
+  core_version: string;
+}
+
+export async function getAppInfo(): Promise<AppInfo> {
+  return invoke<AppInfo>("get_app_info");
+}

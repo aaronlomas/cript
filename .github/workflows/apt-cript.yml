@@ -35,14 +35,26 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          set -euo pipefail
           TAG_NAME="${{ github.event.release.tag_name }}"
           # If it is triggered manually (workflow_dispatch), we look for the last version
           if [ -z "$TAG_NAME" ]; then
-            TAG_NAME=$(gh release view --json tagName -q .tagName)
+            TAG_NAME=$(gh release view --json tagName -q .tagName 2>/dev/null || true)
+          fi
+          if [ -z "$TAG_NAME" ]; then
+            echo "::error::No published release found. Publish a release with a .deb asset before updating the APT repository."
+            exit 1
           fi
           echo "Downloading .deb for tag: $TAG_NAME"
           # Download the .deb directly to the pool folder
-          gh release download "$TAG_NAME" -p "*.deb" -D apt-repo/pool/main/ || echo "No .deb found in release"
+          if ! gh release download "$TAG_NAME" -p "*.deb" -D apt-repo/pool/main/; then
+            echo "::error::Release $TAG_NAME exposes no .deb asset. Aborting to avoid publishing an empty repository."
+            exit 1
+          fi
+          if [ -z "$(find apt-repo/pool/main -maxdepth 1 -name '*.deb' -print -quit)" ]; then
+            echo "::error::No .deb file was downloaded from release $TAG_NAME. Aborting to avoid publishing an empty repository."
+            exit 1
+          fi
 
       - name: Import GPG key
         id: import-gpg
@@ -56,6 +68,7 @@ jobs:
           GPG_FINGERPRINT: ${{ steps.import-gpg.outputs.fingerprint }}
           GPG_PASSPHRASE: ${{ secrets.APT_GPG_PASSPHRASE }}
         run: |
+          set -euo pipefail
           cd apt-repo
           
           # Generate Packages file

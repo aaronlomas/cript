@@ -300,6 +300,10 @@
       "massive_list_desc": "Optimiza el rendimiento cuando gestionas grandes volúmenes de credenciales.",
       "massive_list_active_badge": "Activo con {count} credenciales"
     },
+    "version": {
+      "title": "Versión",
+      "unknown": "—"
+    },
     "system": {
       "title": "Sistema",
       "desc": "Actualizaciones, cuenta y opciones avanzadas."

@@ -9,12 +9,14 @@
     IconLock,
   } from "@tabler/icons-svelte";
   import { invoke } from "@tauri-apps/api/core";
+  import { onMount } from "svelte";
   import Button from "../../../core/primitives/Button.svelte";
   import Modal from "../../../core/primitives/Modal.svelte";
   import ListItem from "../../../core/primitives/ListItem.svelte";
   import Input from "../../../core/primitives/Input.svelte";
   import { toast } from "$lib/stores/toast.svelte";
   import { sessionState } from "$lib/stores/stores.svelte";
+  import { getAppInfo } from "$lib/utils/tauri";
   import { check, type Update } from "@tauri-apps/plugin-updater";
 
   let showDeleteConfirm = $state(false);
@@ -23,10 +25,30 @@
   let loadingDelete = $state(false);
   let errorDelete = $state("");
 
+  let appVersion = $state("");
+  let coreVersion = $state("");
+
+  const appVersionLabel = $derived(
+    appVersion ? `v${appVersion}` : $_("settings.version.unknown"),
+  );
+  const coreVersionLabel = $derived(
+    coreVersion ? `v${coreVersion}` : $_("settings.version.unknown"),
+  );
+
   let updateState = $state<
     "idle" | "checking" | "available" | "downloading" | "done"
   >("idle");
   let updateData = $state<Update | null>(null);
+
+  onMount(async () => {
+    try {
+      const info = await getAppInfo();
+      appVersion = info.app_version;
+      coreVersion = info.core_version;
+    } catch (err) {
+      console.error("Version lookup failed:", err);
+    }
+  });
 
   async function handleDeleteVault(e: SubmitEvent) {
     e.preventDefault();
@@ -100,6 +122,24 @@
     <p class="text-text-muted text-xs mt-1">
       {$_("settings.system.desc")}
     </p>
+  </div>
+
+  <!-- Version -->
+
+  <h1 class="text-text-primary text-xl font-bold border-b border-surface/8">
+    {$_("settings.version.title")}
+  </h1>
+  <div class="font-mono text-sm">
+    <div class="flex items-center gap-2">
+      <span class="text-text-muted">Cript:</span>
+      <span class="flex-1 border-b border-dotted border-surface/15"></span>
+      <span class="text-text-primary">{appVersionLabel}</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="text-text-muted">Criptor:</span>
+      <span class="flex-1 border-b border-dotted border-surface/15"></span>
+      <span class="text-text-primary">{coreVersionLabel}</span>
+    </div>
   </div>
 
   <!-- updater -->

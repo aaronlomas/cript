@@ -299,6 +299,10 @@
       "massive_list_desc": "Optimize performance when managing large volumes of credentials.",
       "massive_list_active_badge": "Active with {count} credentials"
     },
+    "version": {
+      "title": "Version",
+      "unknown": "—"
+    },
     "system": {
       "title": "System",
       "desc": "Updates, account and advanced options."
