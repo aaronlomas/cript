@@ -1,0 +1,15 @@
+Package: cript
+Version: 0.1.0
+Architecture: amd64
+Maintainer: you
+Installed-Size: 35521
+Depends: libayatana-appindicator3-1, libwebkit2gtk-4.1-0, libgtk-3-0
+Filename: pool/main/Cript_0.1.0_amd64.deb
+Size: 11604958
+MD5sum: d4848307f540e527fcbd2d6916187d3b
+SHA1: 7ab6033317c36c1cc211cfe7162303ee9d1db6f6
+SHA256: fc162e0639c575dba22de40e17d221bf5d3650721fe3039fa7605a454d19aa1c
+Priority: optional
+Description: Cript — Secure Credential Manager
+ (none)
+

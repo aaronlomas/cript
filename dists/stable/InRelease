@@ -1,0 +1,43 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Origin: Cript APT Repository
+Label: Cript
+Suite: stable
+Codename: stable
+Architectures: amd64
+Components: main
+Description: Cript Password Manager APT Repository
+Date: Mon, 07 Dec 2026 21:06:56 +0000
+MD5Sum:
+ d4c4d858206f7496d2f8c315bdcfb012              200 Release
+ 8b6c9516ce64a4064b05e3406f510809              452 main/binary-amd64/Packages
+ 45cf6be73f1d460b6767105d9ffaf399              358 main/binary-amd64/Packages.gz
+SHA1:
+ c4831595a5d6fa38afdfb4d7b920dcce7a6e9ccf              200 Release
+ fba75851d41970f02dc59860f8cf3b847d59d5fe              452 main/binary-amd64/Packages
+ 35d716f4cff6fe8e67aa62d505300f4bf2520168              358 main/binary-amd64/Packages.gz
+SHA256:
+ b1d19219f7c6ed78f94fd45625e8eb336778d20ea5cef2911f4b823be2c936bb              200 Release
+ faef54c3c047e5392cafacbd6abe72d366e4a016cf1b4909c17558a3b046e1c2              452 main/binary-amd64/Packages
+ a0e948c7bea9c238414dc441b779fa01d91191fe4b356afcad7758761a452500              358 main/binary-amd64/Packages.gz
+SHA512:
+ 1b517968bc057d7a6e14ed7b1817b7a641957c4bb63ccfd41d192f45ffe42840223058b9bea87210379f2cb17f0357a2632af5ffb6ae146c0e88618aae6de976              200 Release
+ f8829c044c41dda8f2140db47756c8e085af8681f26309035e8246eea0e3b19381b9f11a8a8b0df412d6c37466e0004da70e7e2f89c1f29c0216c628ff9a0091              452 main/binary-amd64/Packages
+ eb78073005eecac0f37d1536259ffe630694185984a8cb120dc471cb1dbff70c002a512dc9022b8ac72af333149254676d8311584741b752008e1b08b35510fb              358 main/binary-amd64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEBhDT1Igm3EZhS0GkqTW2PJ+yycUFAmsXH/AACgkQqTW2PJ+y
+ycXCbxAAsAd/oiZcgAkXGjg/I/u1qwrTptUKiJTNedgwTw28wLs5/ioqvImGCFx0
+OC6bIPM1733kLEo6qp7i3yqXbB5HpvD+Ooy6ZdSEcVyaexJlRlZ0IicXu1uOCByq
+V8xcO5ASdWufCY798kNrgiL8pzHshOE3yG3m8Y5Pt0yA7rKie6bvp5Yx60K55+XJ
+kaR+1c5kktd/mcQXhFNjQnnKjrNwlhbGa+pzTJUNNH/5SxwolxsHzGirn4VEgmZS
+UqpoIHlRDZm8BYME1oe+in+oquvUYwMcooIIYOqlUl8O113pB13xAfRMNMTfM0aE
+QotzfZfJ0cBYaNQZsrjunwSaoZRyP2Kju74tyd+Zk3GTLJxz36QhWnFDrIALWH/b
+rvGpBHqzVTCJ0/M69QxvBwbFx7siRpPVl3UHV2PKJ852/DBi3JI7oCUFfRDUi7bm
+JG38JORT8mM5BIPgpcExp3QYZBWmKw6B7r/lLOeBlAMMmsiQTmF0n8zg5zMAWbNu
+1mOEze/U/BsnUYKFf5CkFogIQgc7vMHAcVie+r7aNn/oYubx0slm3q0VLCikxQgB
+pOHhR/9WnD+jyl3q3dbCoRfXIEmhqRv9rbmyzQKAlZVclwx1c6d57gGz7r97Z0jt
+zH1j7REOpQk3EB4ky3FqBwWxkWYHSe1T+KXmqIT+Hie49QFwHuY=
+=NJw5
+-----END PGP SIGNATURE-----
