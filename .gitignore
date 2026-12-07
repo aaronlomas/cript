@@ -38,6 +38,7 @@ vite.config.ts.timestamp-*
 .idea/
 *.swp
 *~
+.codemap
 
 # --- OS Specific ---
 .DS_Store
@@ -45,3 +46,4 @@ Thumbs.db
 
 AGENTS.md*
 pendingTasks.md
+docs/

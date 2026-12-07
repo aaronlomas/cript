@@ -54,7 +54,10 @@ pub async fn unlock_vault(
                     "cript://audit",
                     serde_json::json!({ "action": "failed_login_attempt" }),
                 );
-            } else if err_str.contains("Disk access") || err_str.contains("IoError") || err_str.contains("salt") {
+            } else if err_str.contains("Disk access")
+                || err_str.contains("IoError")
+                || err_str.contains("salt")
+            {
                 let _ = app.emit("cript://audit", serde_json::json!({ "action": "custom", "category": "ERROR", "msg": "Vault file access error: one or more vault files may be missing or unreadable." }));
                 let _ = app.emit(
                     "cript://audit",
@@ -114,7 +117,6 @@ pub async fn delete_vault(
     let _ = std::fs::remove_file(db_path.with_file_name("vault.salt"));
     Ok(())
 }
-
 
 #[tauri::command]
 pub async fn add_account(
@@ -217,9 +219,7 @@ pub async fn update_account_group(
     group_name: Option<String>,
     state: State<'_, AppState>,
 ) -> Result<(), String> {
-    state
-        .update_account_group(&id, group_name.as_deref())
-        .await
+    state.update_account_group(&id, group_name.as_deref()).await
 }
 
 #[tauri::command]
@@ -264,9 +264,7 @@ pub async fn update_pin_group(
     group_name: Option<String>,
     state: State<'_, AppState>,
 ) -> Result<(), String> {
-    state
-        .update_pin_group(&id, group_name.as_deref())
-        .await
+    state.update_pin_group(&id, group_name.as_deref()).await
 }
 
 // ─── Document commands ────────────────────────────────────────────────────────
@@ -282,9 +280,7 @@ pub async fn add_document(
 }
 
 #[tauri::command]
-pub async fn get_documents(
-    state: State<'_, AppState>,
-) -> Result<Vec<criptor::Document>, String> {
+pub async fn get_documents(state: State<'_, AppState>) -> Result<Vec<criptor::Document>, String> {
     state.get_documents().await
 }
 

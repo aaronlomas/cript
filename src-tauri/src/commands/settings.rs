@@ -74,10 +74,7 @@ pub async fn import_secure_package(
     app: tauri::AppHandle,
 ) -> Result<(), String> {
     let path = std::path::Path::new(&src_path);
-    let ext = path
-        .extension()
-        .and_then(|e| e.to_str())
-        .unwrap_or("");
+    let ext = path.extension().and_then(|e| e.to_str()).unwrap_or("");
 
     if ext != "pack" {
         let _ = app.emit(
@@ -116,7 +113,10 @@ pub async fn import_secure_package(
             Ok(())
         }
         Err(e) => {
-            let msg = if e.contains("Incorrect password") || e.contains("CryptoError") || e.contains("DecodeError") {
+            let msg = if e.contains("Incorrect password")
+                || e.contains("CryptoError")
+                || e.contains("DecodeError")
+            {
                 "Import failed: invalid password or corrupted package.".to_string()
             } else if e.contains("SerializationError") || e.contains("format") {
                 "Import failed: package structure is invalid or corrupted.".to_string()
@@ -164,10 +164,7 @@ pub async fn import_db(
     app: tauri::AppHandle,
 ) -> Result<(), String> {
     let path = std::path::Path::new(&src_path);
-    let ext = path
-        .extension()
-        .and_then(|e| e.to_str())
-        .unwrap_or("");
+    let ext = path.extension().and_then(|e| e.to_str()).unwrap_or("");
 
     if ext != "crp" {
         let _ = app.emit(

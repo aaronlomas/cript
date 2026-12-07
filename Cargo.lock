@@ -863,6 +863,7 @@ dependencies = [
 [[package]]
 name = "criptor"
 version = "0.1.0"
+source = "git+https://github.com/aaronlomas/criptor.git?branch=main#424ce0536439cab99abbf18857fea4ca31f935ff"
 dependencies = [
  "anyhow",
  "argon2",
