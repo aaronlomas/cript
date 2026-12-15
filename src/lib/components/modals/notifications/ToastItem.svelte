@@ -20,10 +20,10 @@
   };
 
   const STYLES = {
-    success: "border-l-4 border-l-success bg-success/10 text-success",
-    error: "border-l-4 border-l-danger  bg-danger/10  text-danger",
-    warning: "border-l-4 border-l-warning bg-warning/10 text-warning",
-    info: "border-l-4 border-l-accent  bg-accent/10  text-accent-light",
+    success: "bg-success/10 text-success",
+    error: "bg-danger/10  text-danger",
+    warning: "bg-warning/10 text-warning",
+    info: "bg-accent/10  text-accent-light",
   };
 
   let Icon = $derived(ICONS[t.kind]);
