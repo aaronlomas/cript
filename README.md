@@ -1,6 +1,6 @@
 # Cript — Credential Manager
 
-<img width="1100" height="720" alt="image" src="/src/assets/criptimage.png" />
+<img width="1100" height="757" alt="image" src="https://github.com/user-attachments/assets/56960028-15e6-4f67-8f8d-e9e81995f59e" />
 
 Cript means **Security through Isolation**. We prioritize network-isolated security and practice digital transparency.
 
