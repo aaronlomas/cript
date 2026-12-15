@@ -42,7 +42,7 @@ dirs-next = "2"
 tauri-plugin-dialog = "2.7.0"
 
 [dependencies.libsqlite3-sys]
-version = "0.39"
+version = "0.40"
 default-features = false
 features = ["bundled-sqlcipher-vendored-openssl"]
 
