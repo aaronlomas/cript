@@ -2,6 +2,8 @@
   import { getCurrentWindow } from "@tauri-apps/api/window";
   import { onMount } from "svelte";
   import { _ } from "svelte-i18n";
+  import { IconMoon, IconSun } from "@tabler/icons-svelte";
+  import { themeStore } from "$lib/stores/theme.svelte";
 
   const appWindow = getCurrentWindow();
   let isMaximized = $state(false);
@@ -45,24 +47,52 @@
   async function handleClose() {
     await appWindow.close();
   }
+
+  async function toggleTheme() {
+    await themeStore.setColorScheme(themeStore.isDark ? "light" : "dark");
+  }
 </script>
 
 <div
   class="relative h-9 flex justify-between items-center bg-panel/30 backdrop-blur-xl border-b border-surface/8 select-none w-full shrink-0 cursor-default"
+  ondblclick={(event) => {
+    if (!(event.target as HTMLElement).closest("[data-titlebar-control]")) {
+      void handleMaximize();
+    }
+  }}
   role="none"
 >
   <div
     class="flex items-center pl-3.5 h-full gap-2.5 flex-1"
     data-tauri-drag-region
-    ondblclick={handleMaximize}
+    ondblclick={(event) => {
+      event.stopPropagation();
+      void handleMaximize();
+    }}
     role="none"
   >
-    <div
-      class="w-4 h-4 bg-linear-to-br from-accent rounded-full pointer-events-none"
-    ></div>
+    <button
+      type="button"
+      class="w-7 h-7 flex items-center justify-center rounded-md text-text-muted hover:bg-surface/10 hover:text-text-primary transition-colors"
+      onclick={toggleTheme}
+      aria-label={$_("actions.toggle_theme")}
+      title={$_("actions.toggle_theme")}
+      data-titlebar-control
+    >
+      {#if themeStore.isDark}
+        <IconSun size={15} stroke={1.7} />
+      {:else}
+        <IconMoon size={15} stroke={1.7} />
+      {/if}
+    </button>
   </div>
 
-  <div class="flex h-full" onmousedown={(e) => e.stopPropagation()} role="none">
+  <div
+    class="flex h-full"
+    onmousedown={(e) => e.stopPropagation()}
+    data-titlebar-control
+    role="none"
+  >
     <button
       class="w-12 h-full flex items-center justify-center text-text-muted hover:bg-surface/10 hover:text-text-primary transition-colors"
       onclick={handleMinimize}

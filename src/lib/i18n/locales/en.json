@@ -19,6 +19,7 @@
     "minimize": "Minimize",
     "maximize": "Maximize",
     "restore": "Restore",
+    "toggle_theme": "Toggle light/dark theme",
     "retry": "Retry",
     "select": "Select",
     "back": "Back",

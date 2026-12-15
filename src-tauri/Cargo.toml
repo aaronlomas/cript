@@ -1,6 +1,6 @@
 [package]
 name = "cript"
-version = "0.1.1"
+version = "0.2.1"
 description = "Cript — Secure Credential Manager"
 authors = ["you"]
 edition = "2021"
