@@ -5,20 +5,20 @@ Codename: stable
 Architectures: amd64
 Components: main
 Description: Cript Password Manager APT Repository
-Date: Mon, 07 Dec 2026 21:06:56 +0000
+Date: Tue, 15 Dec 2026 20:40:55 +0000
 MD5Sum:
- d4c4d858206f7496d2f8c315bdcfb012              200 Release
- 8b6c9516ce64a4064b05e3406f510809              452 main/binary-amd64/Packages
- 45cf6be73f1d460b6767105d9ffaf399              358 main/binary-amd64/Packages.gz
+ 8f7739fcb2054fb47d35ff7d31a1d937              200 Release
+ e3401fc87716ceb200f8e26152d25bb5              452 main/binary-amd64/Packages
+ aab756073bc01449964869496427374e              358 main/binary-amd64/Packages.gz
 SHA1:
- c4831595a5d6fa38afdfb4d7b920dcce7a6e9ccf              200 Release
- fba75851d41970f02dc59860f8cf3b847d59d5fe              452 main/binary-amd64/Packages
- 35d716f4cff6fe8e67aa62d505300f4bf2520168              358 main/binary-amd64/Packages.gz
+ 8834021f8d6daa0e703822dcd4d622cf80253c14              200 Release
+ e3cbde3ce29baaf89e05604b07ad906c3d104251              452 main/binary-amd64/Packages
+ db65a8e4ffe9ac5a42a3ebf777bbba4e527a517e              358 main/binary-amd64/Packages.gz
 SHA256:
- b1d19219f7c6ed78f94fd45625e8eb336778d20ea5cef2911f4b823be2c936bb              200 Release
- faef54c3c047e5392cafacbd6abe72d366e4a016cf1b4909c17558a3b046e1c2              452 main/binary-amd64/Packages
- a0e948c7bea9c238414dc441b779fa01d91191fe4b356afcad7758761a452500              358 main/binary-amd64/Packages.gz
+ 123cb543792b9a9feb27107d27bd7be2f8f68daaf51911b093c78b4955817dd3              200 Release
+ 517a87ab78de035358deceff0fbb4e5831062ac95a544ff1f1ee41c4242e4b84              452 main/binary-amd64/Packages
+ f868939bfd1dfbcc253b9ee0d6adc1e817fdac75bd01e1ac70e5d2da1b0cb0b9              358 main/binary-amd64/Packages.gz
 SHA512:
- 1b517968bc057d7a6e14ed7b1817b7a641957c4bb63ccfd41d192f45ffe42840223058b9bea87210379f2cb17f0357a2632af5ffb6ae146c0e88618aae6de976              200 Release
- f8829c044c41dda8f2140db47756c8e085af8681f26309035e8246eea0e3b19381b9f11a8a8b0df412d6c37466e0004da70e7e2f89c1f29c0216c628ff9a0091              452 main/binary-amd64/Packages
- eb78073005eecac0f37d1536259ffe630694185984a8cb120dc471cb1dbff70c002a512dc9022b8ac72af333149254676d8311584741b752008e1b08b35510fb              358 main/binary-amd64/Packages.gz
+ 6b7a802cb7ab56380043efc9de688f8116732742e76545f2b7c7549d478630bfcdb9c177488ce3ad13429b1f80f8884d49dc4b051d22dfc5518caa7ac2a912ac              200 Release
+ b993ea8cd5527a1eb7d9e67fe75fb861cbffd1b3fce016769ad85f11f2a560a499db1c4d175a290259eacdb48fd730b0330ed825517a50a41ca0abd6f8b3bfa4              452 main/binary-amd64/Packages
+ c7480b72d8ff6936549c22cedd8671984c4d08ba1f851ef3b8bd55a4d6de21ba9804acea26d3dc06e5db86fd775232275c57dde8633ce84d9d8e68901ef636a4              358 main/binary-amd64/Packages.gz
