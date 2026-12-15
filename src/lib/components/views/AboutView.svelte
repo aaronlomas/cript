@@ -1,11 +1,17 @@
 <script lang="ts">
   import { _ } from "svelte-i18n";
   import Logo from "$lib/components/ui/Logo.svelte";
-  import {
-    IconShieldCheck,
-    IconEyeCheck,
-    IconHomeLock,
-  } from "@tabler/icons-svelte";
+
+  const portalUrl = "https://criptportal.vercel.app/";
+
+  let updateInfo = $derived.by(() => {
+    const message = $_("about_view.update_info", { values: { link: "__CRIPT_PORTAL_LINK__" } });
+    const parts = message.split("__CRIPT_PORTAL_LINK__");
+    return {
+      before: parts[0] ?? "",
+      after: parts[1] ?? "",
+    };
+  });
 </script>
 
 <div class="max-w-3xl mx-auto flex flex-col gap-y-4 h-full overflow-y-auto">
@@ -60,11 +66,12 @@
 
   <li class="py-2 my-4 list-none">
     <p class="text-sm text-text-muted">
-      {@html $_("about_view.update_info", {
-        values: {
-          link: `<a class="cursor-pointer font-bold hover:underline text-accent" href="https://criptportal.vercel.app/" target="_blank">Cript Portal</a>`,
-        },
-      })}
+      {updateInfo.before}<a
+        class="cursor-pointer font-bold hover:underline text-accent"
+        href={portalUrl}
+        target="_blank"
+        rel="noopener noreferrer">Cript Portal</a
+      >{updateInfo.after}
     </p>
   </li>
 </div>

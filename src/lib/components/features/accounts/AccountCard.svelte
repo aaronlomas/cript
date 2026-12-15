@@ -5,8 +5,9 @@
    */
   import { _ } from "svelte-i18n";
   import { writeText } from "@tauri-apps/plugin-clipboard-manager";
-  import { dataState, type Account } from "$lib/stores/stores.svelte";
+  import { type Account } from "$lib/stores/stores.svelte";
   import { invoke } from "@tauri-apps/api/core";
+  import { onDestroy } from "svelte";
 
   import CredentialHeader from "./CredentialHeader.svelte";
   import CredentialField from "./CredentialField.svelte";
@@ -33,6 +34,10 @@
   let copyTimer: number | null = $state(null);
   let recoveryCopyTimer: number | null = $state(null);
   let userCopyTimer: number | null = $state(null);
+
+  type CopyTimerId = "pass" | "user" | "recovery";
+  let copyIntervals: Partial<Record<CopyTimerId, ReturnType<typeof setInterval>>> = {};
+  let lastCopied: CopyTimerId | null = null;
 
   // ASSISTANTS AND FORMATORS
   /**
@@ -133,44 +138,53 @@
   /**
    * Starts the 30-second security countdown after copying a sensitive field
    */
-  function startCountdown(timerId: "pass" | "user" | "recovery"): void {
+  function startCountdown(timerId: CopyTimerId): void {
     const SECONDS = 30;
-
-    if (timerId === "pass") {
-      copyTimer = SECONDS;
-      const interval = setInterval(() => {
-        if (copyTimer === null || copyTimer <= 1) {
-          clearInterval(interval);
-          copyTimer = null;
-          writeText("").catch(() => {});
-        } else {
-          copyTimer--;
-        }
-      }, 1000);
-    } else if (timerId === "recovery") {
-      recoveryCopyTimer = SECONDS;
-      const interval = setInterval(() => {
-        if (recoveryCopyTimer === null || recoveryCopyTimer <= 1) {
-          clearInterval(interval);
-          recoveryCopyTimer = null;
-          writeText("").catch(() => {});
-        } else {
-          recoveryCopyTimer--;
-        }
-      }, 1000);
-    } else {
-      userCopyTimer = SECONDS;
-      const interval = setInterval(() => {
-        if (userCopyTimer === null || userCopyTimer <= 1) {
-          clearInterval(interval);
-          userCopyTimer = null;
-          writeText("").catch(() => {});
-        } else {
-          userCopyTimer--;
-        }
-      }, 1000);
+    const existing = copyIntervals[timerId];
+    if (existing) {
+      clearInterval(existing);
     }
+
+    const setTimer = (value: number | null) => {
+      if (timerId === "pass") copyTimer = value;
+      else if (timerId === "recovery") recoveryCopyTimer = value;
+      else userCopyTimer = value;
+    };
+
+    const getTimer = () => {
+      if (timerId === "pass") return copyTimer;
+      if (timerId === "recovery") return recoveryCopyTimer;
+      return userCopyTimer;
+    };
+
+    lastCopied = timerId;
+    setTimer(SECONDS);
+
+    copyIntervals[timerId] = setInterval(() => {
+      const current = getTimer();
+      if (current === null || current <= 1) {
+        const interval = copyIntervals[timerId];
+        if (interval) clearInterval(interval);
+        delete copyIntervals[timerId];
+        setTimer(null);
+        // Only clear the clipboard if this field was the last copied value.
+        if (lastCopied === timerId) {
+          lastCopied = null;
+          writeText("").catch(() => {});
+        }
+      } else {
+        setTimer(current - 1);
+      }
+    }, 1000);
   }
+
+  onDestroy(() => {
+    for (const timerId of Object.keys(copyIntervals) as CopyTimerId[]) {
+      const interval = copyIntervals[timerId];
+      if (interval) clearInterval(interval);
+    }
+    copyIntervals = {};
+  });
 </script>
 
 <!-- RENDERING OF THE CREDENTIAL CARD -->

@@ -12,7 +12,6 @@
   import IconButton from "../../../core/primitives/IconButton.svelte";
 
   import { invoke } from "@tauri-apps/api/core";
-  import { save } from "@tauri-apps/plugin-dialog";
   import { toast } from "$lib/stores/toast.svelte";
   import { get } from "svelte/store";
 
@@ -34,25 +33,18 @@
     const t = get(_);
     loading = true;
     try {
-      const filePath = await save({
-        title: t("export_pack.title"),
-        defaultPath: "Cript_Export.crp.pack",
-        filters: [
-          { name: "Cript Secure Package", extensions: ["pack", "crp.pack"] },
-        ],
+      await invoke("export_secure_package", {
+        password: password,
       });
-
-      if (filePath) {
-        await invoke("export_secure_package", {
-          destPath: filePath,
-          password: password,
-        });
-        toast.success(t("export_pack.success", { values: { path: filePath } }));
-        onconfirm(password);
-      }
+      toast.success(t("export_pack.success_generic"));
+      onconfirm(password);
     } catch (e: any) {
+      const message = String(e);
+      if (message.includes("cancelled")) {
+        return;
+      }
       console.error("Export failed:", e);
-      toast.error(t("export_pack.error") + ": " + e.toString());
+      toast.error(t("export_pack.error") + ": " + message);
     } finally {
       loading = false;
     }

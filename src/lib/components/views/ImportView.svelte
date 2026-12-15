@@ -13,7 +13,7 @@
   import { open } from "@tauri-apps/plugin-dialog";
   import {
     addAccount,
-    readExternalFile,
+    readCsvImportFile,
     getAccounts,
     deleteAccount,
   } from "$lib/features/accounts/api";
@@ -41,7 +41,7 @@
       if (!selected) return;
 
       isImporting = true;
-      const content = await readExternalFile(selected as string);
+      const content = await readCsvImportFile(selected as string);
 
       const { credentials, skipped, detectedFormat } = parseCsv(content);
 

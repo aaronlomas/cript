@@ -15,9 +15,10 @@ src-tauri/gen/schemas
 *.sqlite-journal
 *.sqlite-shm
 *.sqlite-wal
+.sqlx
 vault.salt
 vault_meta.json
-
+audit.md*
 # --- Frontend & Node (Legacy/Tauri) ---
 node_modules/
 .svelte-kit/
@@ -39,6 +40,7 @@ vite.config.ts.timestamp-*
 *.swp
 *~
 .codemap
+.agents
 
 # --- OS Specific ---
 .DS_Store
@@ -48,3 +50,4 @@ AGENTS.md*
 pendingTasks.md
 docs/*
 !docs/local-development.md
+skills-lock.json

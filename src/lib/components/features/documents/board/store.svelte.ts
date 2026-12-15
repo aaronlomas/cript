@@ -1,5 +1,6 @@
 import { getAlignment, getCommandState, getFontSizeAtCaret } from "./utils/selection";
 import { execBoardCommand, setFontSize } from "./utils/formatting";
+import { sanitizeDocumentHtml } from "./utils/sanitize";
 
 export class BoardStore {
   // State
@@ -18,7 +19,7 @@ export class BoardStore {
   editorRef = $state<HTMLDivElement | undefined>();
 
   constructor(initialContent: string = "") {
-    this.content = initialContent;
+    this.content = sanitizeDocumentHtml(initialContent);
   }
 
   updateState() {
@@ -47,7 +48,7 @@ export class BoardStore {
 
   syncContent() {
     if (this.editorRef) {
-      this.content = this.editorRef.innerHTML;
+      this.content = sanitizeDocumentHtml(this.editorRef.innerHTML);
     }
   }
 

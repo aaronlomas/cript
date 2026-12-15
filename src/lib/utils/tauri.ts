@@ -3,7 +3,7 @@ import {
   addAccount,
   deleteAccount,
   getAccounts,
-  readExternalFile,
+  readCsvImportFile,
   updateAccountGroup,
 } from "$lib/features/accounts/api";
 import {
@@ -16,7 +16,7 @@ export {
   addAccount,
   deleteAccount,
   getAccounts,
-  readExternalFile,
+  readCsvImportFile,
   updateAccountGroup,
 };
 export { addPin, deletePin, getPins, updatePinGroup };

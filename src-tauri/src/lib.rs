@@ -73,16 +73,12 @@ pub fn run() {
             // ── Preferences & storage ─────────────────────────────────────
             commands::settings::get_preference,
             commands::settings::set_preference,
-            commands::settings::import_background_image,
             commands::settings::get_background_data_url,
-            commands::settings::get_data_dir,
-            commands::settings::read_external_file,
+            commands::settings::read_csv_import_file,
             commands::settings::get_app_info,
             commands::settings::get_os_username,
-            commands::settings::export_db,
-            commands::settings::import_db,
             commands::settings::export_secure_package,
-            commands::settings::import_secure_package,
+            commands::settings::import_vault_file,
             // ── Security ──────────────────────────────────────────────────
             commands::security::totp_is_enabled,
             commands::security::totp_setup,

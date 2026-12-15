@@ -218,6 +218,7 @@
     "password_error": "Password must be at least 8 characters long.",
     "warning": "Data will be encrypted for security, make sure you remember the password.",
     "success": "Package exported successfully to:\n{path}",
+    "success_generic": "Package exported successfully.",
     "error": "Error generating package"
   },
   "settings": {

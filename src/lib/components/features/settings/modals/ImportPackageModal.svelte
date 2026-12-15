@@ -14,7 +14,6 @@
   import IconButton from "../../../core/primitives/IconButton.svelte";
   import ChoiceCard from "../../../core/primitives/ChoiceCard.svelte";
 
-  import { open } from "@tauri-apps/plugin-dialog";
   import { invoke } from "@tauri-apps/api/core";
   import { toast } from "$lib/stores/toast.svelte";
   import { get } from "svelte/store";
@@ -36,51 +35,24 @@
     const t = get(_);
     loading = true;
     try {
-      const filePath = await open({
-        title: t("import_pack.select_database"),
-        filters: [
-          {
-            name: "Cript Vaults",
-            extensions: ["crp", "db", "pack", "crp.pack"],
-          },
-        ],
+      await invoke("import_vault_file", {
+        password: password,
+        strategy: strategy,
       });
-
-      if (!filePath) return;
-
-      if (filePath.endsWith(".pack") || filePath.endsWith(".crp.pack")) {
-        // Secure Package Import
-        try {
-          await invoke("import_secure_package", {
-            srcPath: filePath,
-            password: password,
-            strategy: strategy,
-          });
-          toast.success(
-            strategy === "replace"
-              ? t("import_pack.success_replace")
-              : t("import_pack.success_merge"),
-          );
-          onconfirm(password, strategy);
-        } catch (e: any) {
-          console.error("Secure import failed:", e);
-          error = e.toString();
-          toast.error("Error: " + e.toString());
-        }
-      } else {
-        // Legacy DB Import (SQLite file replacement)
-        try {
-          await invoke("import_db", { srcPath: filePath });
-          toast.success(t("import_pack.success_db"));
-          onconfirm(password, strategy);
-        } catch (e: any) {
-          console.error("Import failed:", e);
-          error = e.toString();
-          toast.error("Error: " + e.toString());
-        }
-      }
+      toast.success(
+        strategy === "replace"
+          ? t("import_pack.success_replace")
+          : t("import_pack.success_merge"),
+      );
+      onconfirm(password, strategy);
     } catch (e: any) {
-      console.error("Import selection failed:", e);
+      const message = String(e);
+      if (message.includes("cancelled")) {
+        return;
+      }
+      console.error("Import failed:", e);
+      error = message;
+      toast.error("Error: " + message);
     } finally {
       loading = false;
     }

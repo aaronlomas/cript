@@ -275,7 +275,7 @@ function extractCredential(
  *
  * @example
  * ```ts
- * const raw = await readExternalFile(path);
+ * const raw = await readCsvImportFile(path);
  * const { credentials, detectedFormat } = parseCsv(raw);
  * for (const cred of credentials) {
  *   await addAccount(cred.site, cred.username, cred.password, "", cred.notes);

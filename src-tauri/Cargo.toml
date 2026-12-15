@@ -29,7 +29,7 @@ tokio = { version = "1", features = ["full"] }
 sqlx = { version = "0.9", default-features = false, features = ["sqlite", "runtime-tokio", "tls-rustls", "macros", "migrate"] }
 
 # Local secrets engine SDK
-criptor = { git = "https://github.com/aaronlomas/criptor.git", branch = "main" }
+criptor = { git = "https://github.com/aaronlomas/criptor.git", tag = "v0.1.1" }
 
 # Utilities
 base64 = "0.21"

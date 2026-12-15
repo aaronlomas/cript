@@ -1,6 +1,7 @@
 <script lang="ts">
   import { _ } from "svelte-i18n";
   import { handlePasteSecurity } from "../utils/formatting";
+  import { sanitizeDocumentHtml } from "../utils/sanitize";
   import type { BoardStore } from "../store.svelte";
 
   let { store }: { store: BoardStore } = $props();
@@ -8,7 +9,7 @@
   // Initialize content once
   $effect(() => {
     if (store.editorRef && !store.editorRef.innerHTML && store.content) {
-      store.editorRef.innerHTML = store.content;
+      store.editorRef.innerHTML = sanitizeDocumentHtml(store.content);
     }
   });
 

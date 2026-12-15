@@ -17,8 +17,8 @@ export async function addAccount(
   });
 }
 
-export async function readExternalFile(path: string): Promise<string> {
-  return invoke<string>("read_external_file", { path });
+export async function readCsvImportFile(path: string): Promise<string> {
+  return invoke<string>("read_csv_import_file", { path });
 }
 
 export async function getAccounts(): Promise<Account[]> {
